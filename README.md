@@ -79,7 +79,7 @@ P(|00⟩) = 0.5, P(|11⟩) = 0.5, Von Neumann entropy = 1.0 bit (maximally entan
 ## Getting started
 
 ```bash
-git clone https://github.com/aryamehta09/quanta.git
+git clone https://github.com/arya51-ai/quanta.git
 cd quanta
 npm install
 npm run dev

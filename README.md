@@ -1,20 +1,20 @@
-# Quanta — Visual Quantum Circuit Simulator
+# Quanta
 
-A browser-based quantum circuit simulator built entirely from scratch. No quantum computing libraries. The simulation engine implements complex number arithmetic, unitary matrix operations, tensor products, and state-vector evolution from first principles.
+Quanta is a browser-based quantum circuit simulator, built entirely from scratch with no quantum computing libraries. The simulation engine implements complex number arithmetic, unitary matrix operations, tensor products, and state-vector evolution from first principles, so everything on screen comes from the actual linear algebra rather than a canned result.
 
 ---
 
 ## What it does
 
-- **Drag-and-drop circuit builder** — select a gate, click a cell to place it. Click any placed gate to remove it.
-- **Real-time simulation** — state vector recomputes on every circuit change. No "run" button needed.
-- **Full gate library** — H, X, Y, Z, S, T, S†, T†, CNOT, CZ, SWAP, Rx(θ), Ry(θ), Rz(θ), Measure
-- **State vector visualization** — probability bars for all 2ⁿ basis states with phase wheels showing complex amplitudes
-- **Bloch sphere** — live 3D visualization of single-qubit states (θ and φ angles)
-- **Von Neumann entropy** — computed in real time to quantify entanglement
-- **Built-in examples** — Bell State, GHZ, Grover's Search, QFT, Teleportation, Superposition
-- **Shareable circuits** — circuits encode to a URL hash (base64 JSON), share any circuit with a link
-- **Up to 6 qubits** — 64 complex amplitudes, sufficient for demonstrating all core quantum algorithms
+- **Drag-and-drop circuit builder**: select a gate, click a cell to place it. Click any placed gate to remove it.
+- **Real-time simulation**: state vector recomputes on every circuit change. No "run" button needed.
+- **Full gate library**: H, X, Y, Z, S, T, S†, T†, CNOT, CZ, SWAP, Rx(θ), Ry(θ), Rz(θ), Measure
+- **State vector visualization**: probability bars for all 2ⁿ basis states with phase wheels showing complex amplitudes
+- **Bloch sphere**: live 3D visualization of single-qubit states (θ and φ angles)
+- **Von Neumann entropy**: computed in real time to quantify entanglement
+- **Built-in examples**: Bell State, GHZ, Grover's Search, QFT, Teleportation, Superposition
+- **Shareable circuits**: circuits encode to a URL hash (base64 JSON), share any circuit with a link
+- **Up to 6 qubits**: 64 complex amplitudes, sufficient for demonstrating all core quantum algorithms
 
 ---
 
@@ -30,7 +30,7 @@ where each αᵢ ∈ ℂ and Σ|αᵢ|² = 1.
 
 **Qubit convention:** qubit 0 is the most significant bit. State |q₀ q₁ … qₙ₋₁⟩ maps to index `i = q₀·2^(n-1) + q₁·2^(n-2) + … + qₙ₋₁`.
 
-**Single-qubit gate application** on qubit k — without constructing the full 2ⁿ×2ⁿ Kronecker product:
+**Single-qubit gate application** on qubit k, without constructing the full 2ⁿ×2ⁿ Kronecker product:
 
 ```
 mask = 1 << (n - 1 - k)
@@ -49,7 +49,7 @@ for each i where both bit c and bit t are 0:
     [ψ[i₀₀], ψ[i₀₁], ψ[i₁₀], ψ[i₁₁]] = G₄ₓ₄ · [ψ[i₀₀], ψ[i₀₁], ψ[i₁₀], ψ[i₁₁]]
 ```
 
-**Measurement** uses the Born rule — P(outcome=1 for qubit k) = Σᵢ |αᵢ|² where bit k of i is 1. After sampling, the state is projected and renormalized.
+**Measurement** uses the Born rule, P(outcome=1 for qubit k) = Σᵢ |αᵢ|² where bit k of i is 1. After sampling, the state is projected and renormalized.
 
 **Bloch sphere coordinates** for a single qubit |ψ⟩ = α|0⟩ + β|1⟩:
 
@@ -130,7 +130,7 @@ tests/
 
 - **React 19** + **TypeScript** + **Vite**
 - **Vitest** for testing
-- Zero runtime dependencies beyond React — the entire quantum simulation is hand-rolled
+- Zero runtime dependencies beyond React, the entire quantum simulation is hand-rolled
 
 ---
 

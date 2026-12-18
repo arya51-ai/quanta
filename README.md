@@ -1,26 +1,52 @@
 # Quanta
 
-Quanta is a browser-based quantum circuit simulator, built entirely from scratch with no quantum computing libraries. The simulation engine implements complex number arithmetic, unitary matrix operations, tensor products, and state-vector evolution from first principles, so everything on screen comes from the actual linear algebra rather than a canned result.
+Quanta is a browser-based quantum circuit simulator built from scratch.
 
----
+React 19, TypeScript, and Vite. No quantum computing libraries. No runtime dependencies beyond React.
+
+## Run
+
+1. Clone the repo.
+
+```bash
+git clone https://github.com/arya51-ai/quanta.git
+cd quanta
+```
+
+2. Install and start the dev server.
+
+```bash
+npm install
+npm run dev
+```
+
+3. Open `http://localhost:5190`.
+
+Tests:
+
+```bash
+npm test
+```
+
+39 tests cover complex arithmetic, matrix unitarity, Bell state, GHZ state, Bloch sphere coordinates, gate identities, normalization under composition, and measurement collapse. Vitest runs them.
 
 ## What it does
 
+The simulation engine implements complex number arithmetic, unitary matrix operations, tensor products, and state-vector evolution from first principles. Everything on screen comes from that linear algebra.
+
 - **Drag-and-drop circuit builder**: select a gate, click a cell to place it. Click any placed gate to remove it.
-- **Real-time simulation**: state vector recomputes on every circuit change. No "run" button needed.
+- **Live simulation**: the state vector recomputes on every circuit change.
 - **Full gate library**: H, X, Y, Z, S, T, S†, T†, CNOT, CZ, SWAP, Rx(θ), Ry(θ), Rz(θ), Measure
 - **State vector visualization**: probability bars for all 2ⁿ basis states with phase wheels showing complex amplitudes
 - **Bloch sphere**: live 3D visualization of single-qubit states (θ and φ angles)
-- **Von Neumann entropy**: computed in real time to quantify entanglement
+- **Von Neumann entropy**: computed on each update to quantify entanglement
 - **Built-in examples**: Bell State, GHZ, Grover's Search, QFT, Teleportation, Superposition
-- **Shareable circuits**: circuits encode to a URL hash (base64 JSON), share any circuit with a link
-- **Up to 6 qubits**: 64 complex amplitudes, sufficient for demonstrating all core quantum algorithms
-
----
+- **Shareable circuits**: circuits encode to a URL hash (base64 JSON), so a link can carry a circuit
+- **Up to 6 qubits**: 64 complex amplitudes, enough to run the core quantum algorithms in the examples
 
 ## The simulation engine
 
-Quantum states are represented as complex amplitude vectors of length 2ⁿ:
+Quantum states are complex amplitude vectors of length 2ⁿ:
 
 ```
 |ψ⟩ = α₀|000⟩ + α₁|001⟩ + α₂|010⟩ + ... + α₇|111⟩
@@ -57,8 +83,6 @@ for each i where both bit c and bit t are 0:
 x = 2·Re(α*β),    y = 2·Im(α*β),    z = |α|² − |β|²
 ```
 
----
-
 ## Example: Bell State
 
 ```
@@ -66,7 +90,7 @@ q0: |0⟩ ──[H]──●──
 q1: |0⟩ ─────[⊕]──
 ```
 
-After applying H to q0 and CNOT (q0→q1):
+After applying H to q0 and CNOT (q0 to q1):
 
 ```
 |ψ⟩ = (|00⟩ + |11⟩) / √2
@@ -74,28 +98,16 @@ After applying H to q0 and CNOT (q0→q1):
 
 P(|00⟩) = 0.5, P(|11⟩) = 0.5, Von Neumann entropy = 1.0 bit (maximally entangled).
 
----
+## What the examples demonstrate
 
-## Getting started
-
-```bash
-git clone https://github.com/arya51-ai/quanta.git
-cd quanta
-npm install
-npm run dev
-```
-
-Open `http://localhost:5190`.
-
-### Running tests
-
-```bash
-npm test
-```
-
-39 tests covering complex arithmetic, matrix unitarity, Bell state, GHZ state, Bloch sphere coordinates, gate identities, normalization under composition, and measurement collapse.
-
----
+| Circuit | Result | Why it matters |
+|---|---|---|
+| Bell State | `(∣00⟩+∣11⟩)/√2` | Quantum entanglement, teleportation |
+| GHZ State | `(∣000⟩+∣111⟩)/√2` | Multi-qubit entanglement |
+| Grover's Search | ∣11⟩ with P=1.0 | Quadratic speedup over classical search |
+| QFT (3 qubit) | Fourier basis | Used in Shor's factoring algorithm |
+| Superposition | `(∣0⟩+∣1⟩)/√2` | The foundation of quantum computation |
+| Teleportation | Bell + measurement | Quantum information transfer |
 
 ## Project structure
 
@@ -123,29 +135,6 @@ tests/
 ├── gates.test.ts           # Gate unitarity + identities
 └── simulator.test.ts       # Full circuit simulations
 ```
-
----
-
-## Built with
-
-- **React 19** + **TypeScript** + **Vite**
-- **Vitest** for testing
-- Zero runtime dependencies beyond React, the entire quantum simulation is hand-rolled
-
----
-
-## What the examples demonstrate
-
-| Circuit | Result | Why it matters |
-|---|---|---|
-| Bell State | `(∣00⟩+∣11⟩)/√2` | Quantum entanglement, teleportation |
-| GHZ State | `(∣000⟩+∣111⟩)/√2` | Multi-qubit entanglement |
-| Grover's Search | ∣11⟩ with P=1.0 | Quadratic speedup over classical search |
-| QFT (3 qubit) | Fourier basis | Used in Shor's factoring algorithm |
-| Superposition | `(∣0⟩+∣1⟩)/√2` | The foundation of quantum computation |
-| Teleportation | Bell + measurement | Quantum information transfer |
-
----
 
 ## License
 
